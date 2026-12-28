@@ -6,7 +6,23 @@
 
 ## GitHub Action for .NET **nanoFramework** dependencies updater
 
-This action installs the nanodu .NET tool and udpates the NuGet packages and respective nuspec files in any .NET nanoFramework solutions living in a GitHub repository.
+This action installs the nanodu .NET tool and updates the NuGet packages of .NET nanoFramework solutions living in a GitHub repository.
+
+## Which version to use
+
+There are two versions of this action. Pick the one that matches the project style of your solution.
+
+| |`nanoframework/nanodu@v2`|`nanoframework/nanodu@v1`|
+|---|---|---|
+|Projects|SDK-style (`.csproj` with `nanoFramework.NET.Sdk`)|Legacy (`.nfproj` with `packages.config`)|
+|Solutions|`.slnx` and `.sln`|`.sln` and `.slnx`|
+|Packages are declared in|`PackageReference` items|`packages.config`|
+|Files updated|`.csproj` and `packages.lock.json`|`.nfproj`, `packages.config`, `packages.lock.json` and `.nuspec`|
+|nanodu tool|2.x|1.x|
+
+`v2` does not update `.nfproj` projects and `v1` does not update SDK-style projects. A repository with branches in different styles has to use the matching version for each branch.
+
+With `v2`, preview versions are by default only proposed for packages already on a preview version. Set `previewPackages` to allow them for all packages, or `stablePackages` to never propose them.
 
 ### Inputs
 |Name               |Default                            |Options                        |Description|
@@ -28,31 +44,33 @@ This action installs the nanodu .NET tool and udpates the NuGet packages and res
 
 ## Example usage
 
+The examples below are for SDK-style projects. For legacy projects use `nanoframework/nanodu@v1`, with the same inputs.
+
 Update dependencies of library in repository where this action is being executed using preview NuGet packages.
 
 ```yaml
-- uses: nanoframework/nanodu@v1
+- uses: nanoframework/nanodu@v2
   env:
     GITHUB_TOKEN: ${{ github.token }}
   with:
     previewPackages: true
 ```
 
-Update dependencies of `amqp-nanoFramework.sln` solution using stable NuGet packages.
+Update dependencies of `MyLibrary.slnx` solution using stable NuGet packages.
 
 ```yaml
-- uses: nanoframework/nanodu@v1
+- uses: nanoframework/nanodu@v2
   env:
     GITHUB_TOKEN: ${{ github.token }}
   with:
     stablePackages: true
-    solutionsToCheck: 'amqp-nanoFramework.sln'
+    solutionsToCheck: 'MyLibrary.slnx'
 ```
 
 Update dependencies on several repositories using stable NuGet packages and a NuGet.config file.
 
 ```yaml
-- uses: nanoframework/nanodu@v1
+- uses: nanoframework/nanodu@v2
   env:
     GITHUB_TOKEN: ${{ github.token }}
   with:
@@ -69,19 +87,19 @@ Update dependencies on several repositories using stable NuGet packages and a Nu
 Update dependencies on all solutions, except `MyLibrary` and `MyOtherLibrary`, using preview NuGet packages.
 
 ```yaml
-- uses: nanoframework/nanodu@v1
+- uses: nanoframework/nanodu@v2
   env:
     GITHUB_TOKEN: ${{ github.token }}
   with:
     previewPackages: true
-    solutionsToCheck: 'amqp-nanoFramework.sln'
+    solutionsToCheck: 'MyLibrary.slnx'
     exclusionList: 'MyLibrary,MyOtherLibrary'
 ```
 
 Update dependencies while excluding specific paths from processing.
 
 ```yaml
-- uses: nanoframework/nanodu@v1
+- uses: nanoframework/nanodu@v2
   env:
     GITHUB_TOKEN: ${{ github.token }}
   with:

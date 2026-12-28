@@ -101,7 +101,8 @@ runs:
         $env:DOTNET_NOLOGO = 'true';
 
         # install nanodu
-        dotnet tool install --global nanodu
+        # pinned to 1.x: 2.x only supports SDK-style projects
+        dotnet tool install --global nanodu --version '1.*'
 
         # Write-Host "installing nanodu tool..."
 
