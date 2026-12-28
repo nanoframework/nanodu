@@ -12,7 +12,7 @@ inputs:
   stablePackages:
     required: false
     description: "Use stable NuGet package versions."
-    default: "true"
+    default: "false"
   previewPackages:
     required: false
     description: "Use preview NuGet package versions."
@@ -101,8 +101,8 @@ runs:
         $env:DOTNET_NOLOGO = 'true';
 
         # install nanodu
-        # pinned to 1.x: 2.x only supports SDK-style projects
-        dotnet tool install --global nanodu --version '1.*'
+        # pinned to 2.x: SDK-style projects only, 1.x is served by the v1 tag
+        dotnet tool install --global nanodu --version '2.*'
 
         # Write-Host "installing nanodu tool..."
 

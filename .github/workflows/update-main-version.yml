@@ -14,8 +14,11 @@ on:
         required: true
       major_version:
         type: choice
+        required: true
+        default: v2
         description: The major version to update
         options:
+          - v2
           - v1
 
 jobs:

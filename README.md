@@ -29,7 +29,7 @@ With `v2`, preview versions are by default only proposed for packages already on
 |---                |---                                |---                            |---|
 |`workingDirectory` |_root_ Repository workspace path   |_optional_ folder path         |Use when targeting Solution file(s) other than in the repository root folder.|
 |`branchToPr`       |_main_                             |_branch_                       |Name of branch to which submit the PR with the updates.|
-|`stablePackages`   |`true`                             |`true`/`false`                 |Use _true_ for `stable` NuGet package versions.|
+|`stablePackages`   |`false` (`true` on `v1`)           |`true`/`false`                 |Use _true_ for `stable` NuGet package versions.|
 |`previewPackages`  |`false`                            |`true`/`false`                 |Use _true_ for `preview` NuGet package versions.|
 |`solutionsToCheck` |All                                |_optional_ string path(s)      |List of Solution(s) to update in the current `workingDirectory`.|
 |`reposToUpdate`    |None                               |_optional_ repository names    |List of (dependent upstream) repository(es) to update. [internal use only].|
